@@ -11,7 +11,7 @@
 
 *LUMEN is your intelligent financial companion that thinks, learns, and adapts to YOUR unique spending patterns.*
 
-[🎯 Live Demo](#) • [📖 Documentation](#-quick-start) • [🚀 Deploy Now](#-deployment) • [🏗️ Architecture Deep Dive](./ARCHITECTURE.md)
+[🎯 Live Demo](#) • [📖 Documentation](#-quick-start) • [🚀 Deploy Now](#-deployment) • [🏗️ Architecture Deep Dive](./docs/ARCHITECTURE.md)
 
 </div>
 
@@ -23,15 +23,15 @@
 
 ### **Landing Page - Premium Financial Intelligence**
 
-<img src="hero_page.jpg" alt="LUMEN Landing Page" width="100%"/>
+<img src="docs/images/hero_page.jpg" alt="LUMEN Landing Page" width="100%"/>
 
 ### **Secure Authentication**
 
-<img src="login_signup.jpg" alt="Login Page" width="100%"/>
+<img src="docs/images/login_signup.jpg" alt="Login Page" width="100%"/>
 
 ### **Real-Time Analytics Dashboard**
 
-<img src="analytics.jpg" alt="Analytics Dashboard" width="100%"/>
+<img src="docs/images/analytics.jpg" alt="Analytics Dashboard" width="100%"/>
 
 </div>
 
@@ -344,33 +344,45 @@ FastAPI (Python)
 
 ### **Setup**
 
-```bash
-# Clone & install
-git clone https://github.com/yourusername/lumen.git
-cd lumen
+Run these from the repo root.
 
-# Backend
-cd Final-Lumen-main
+```bash
+git clone https://github.com/akhilll0305/LUMEN-FINAL-PROJECT.git
+cd LUMEN-FINAL-PROJECT
+
+# Backend (Python 3.13)
 python -m venv env
 .\env\Scripts\activate          # Windows
 source env/bin/activate         # Mac/Linux
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
+# Copy backend/.env.example to backend/.env and fill it in
 
 # Frontend
-cd ../LUMEN
+cd frontend
 npm install
+# Copy frontend/.env.example to frontend/.env
 
-# Configure
-# Backend: Add Gemini API key to Final-Lumen-main/.env
-# Frontend: Create LUMEN/.env with VITE_API_URL=http://localhost:4000
-
-# Database
-# CREATE DATABASE lumen_db;
-# CREATE DATABASE lumen_audit_db;
+# Databases: creates both databases and all tables
+cd ../backend
+python scripts/init_database.py
 
 # Launch
-# Terminal 1: cd Final-Lumen-main && uvicorn main:app --reload --port 4000
-# Terminal 2: cd LUMEN && npm run dev
+# Terminal 1: cd backend && python main.py       (http://localhost:8000/api/docs)
+# Terminal 2: cd frontend && npm run dev
+```
+
+### **Project Structure**
+
+```
+backend/            FastAPI app
+  app/              API, models, schemas, services
+  alembic/          Database migrations
+  scripts/          Setup, demo data and Gmail helpers (run from backend/)
+  tests/            Manual test scripts (run from backend/)
+  n8n_workflows/    n8n notes
+frontend/           React + TypeScript + Vite app
+docs/               Guides, architecture and images
+  archive/          Old status reports and fix notes
 ```
 
 **🎉 Open http://localhost:5173**
