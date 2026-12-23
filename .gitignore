@@ -4,6 +4,7 @@ venv/
 
 # Restore zip (contains secrets)
 *.zip
+_restore/
 
 # Large media
 *.mp4
